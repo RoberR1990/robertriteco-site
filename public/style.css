@@ -109,12 +109,43 @@ main { padding-block: clamp(36px, 7vw, 80px) clamp(40px, 8vw, 96px); display: gr
 .card p { margin: 0; color: var(--muted); }
 .card .more { font-weight: 600; color: var(--ink); }
 
-/* status: vorm, geen kleur. vol = live, open = prototype, streep = experiment */
+/* status: vorm, geen kleur. streep = experiment, open = prototype/opbouw, half = test, vol = productie */
+.statusrow { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .status { display: inline-flex; align-items: center; gap: 8px; }
 .status::before { content: ""; width: .85em; height: .85em; border: 2px solid currentColor; flex: none; }
-.status.live::before { background: currentColor; }
-.status.proto::before { background: transparent; }
+.status.prod::before { background: currentColor; }
+.status.test::before { background: linear-gradient(135deg, currentColor 50%, transparent 50%); }
+.status.proto::before, .status.build::before { background: transparent; }
 .status.exp::before { border-style: dashed; }
+/* fasemeter: vier streepjes, gevuld tot de huidige fase */
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 14px; height: 5px; border: 1.5px solid var(--line); border-radius: 1px; }
+.meter i.on { background: var(--accent); border-color: var(--accent); }
+.feature .meter i { border-color: rgba(255,255,255,.5); }
+.feature .meter i.on { background: var(--on-accent); border-color: var(--on-accent); }
+
+/* fasebord op de projectenpagina */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--line); border-radius: 4px; background: var(--surface); }
+.phase { padding: 18px 18px 20px; display: grid; gap: 8px; align-content: start; border-left: 1.5px solid var(--line); position: relative; }
+.phase:first-child { border-left: 0; }
+.phase:not(:last-child)::after { content: ""; position: absolute; right: -7px; top: 22px; width: 12px; height: 12px; background: var(--surface); border-top: 1.5px solid var(--line); border-right: 1.5px solid var(--line); transform: rotate(45deg); z-index: 1; }
+.phase h3 { font-size: 1.15rem; }
+.phase p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+.phase ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.phase ul a { display: block; font-weight: 700; text-decoration: none; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--bg); }
+.phase ul a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } .phase:nth-child(3) { border-left: 0; } .phase:nth-child(n+3) { border-top: 1.5px solid var(--line); } .phase::after { display: none; } }
+@media (max-width: 480px) { .phases { grid-template-columns: minmax(0, 1fr); } .phase { border-left: 0; } .phase + .phase { border-top: 1.5px solid var(--line); } }
+
+/* getekende plaat voor projecten zonder schermafbeelding */
+.plate { container-type: inline-size; position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; padding: clamp(14px, 3vw, 28px); background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.plate::before, .plate::after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,.35); border-radius: 50%; top: -22%; }
+.plate::before { right: -18%; }
+.plate::after { right: 14%; }
+.plate-mark { position: absolute; top: 12%; right: 16%; font: 700 clamp(2.2rem, 14cqi, 8rem)/1 var(--f-display); opacity: .9; }
+.plate-name { font: 700 clamp(1.25rem, 7.2cqi, 4rem)/1.05 var(--f-display); font-stretch: 112%; position: relative; }
+.plate-host { opacity: .85; position: relative; }
 
 .two { display: grid; gap: clamp(24px, 5vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
@@ -154,3 +185,4 @@ footer p { margin: 0; max-width: none; }
 .article .body { margin-top: 28px; }
 .article .body h2 { font-size: 1.4rem; margin: 2em 0 .6em; }
 .article .body p, .article .body .ticks { font-size: 1.125rem; line-height: 1.7; }
+.phead + .plate { aspect-ratio: 21 / 8; }

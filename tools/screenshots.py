@@ -8,6 +8,9 @@ SHOTS = [
     ("raadzoeker", "https://raadzoeker.nl/", 3000, {"x": 0, "y": 0, "width": 1440, "height": 810}),
     ("doorzicht", "https://roberr1990.github.io/doorzicht/", 5000, {"x": 620, "y": 100, "width": 820, "height": 640}),
     ("bordenschouw", "https://roberr1990.github.io/bordenschouw/#kaart", 3000, {"x": 0, "y": 0, "width": 1440, "height": 810}),
+    # nog niet in content.py: na draaien "shot": "<naam>.jpg", "shot_w": 1440, "shot_h": 810 toevoegen
+    ("rechtsloods", "https://rechtsloods.nl/", 3000, {"x": 0, "y": 0, "width": 1440, "height": 810}),
+    ("aanbestedingsatlas", "https://aanbestedingsatlas.nl/", 3000, {"x": 0, "y": 0, "width": 1440, "height": 810}),
 ]
 only = sys.argv[1:]
 with sync_playwright() as p:
