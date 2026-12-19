@@ -1,6 +1,8 @@
 """Alle teksten van robertriteco.nl, per taal. Een project toevoegen = één blok in PROJECTS.
 
-Statussen: live | proto | exp   (vol, open, streep in de opmaak)
+Statussen (fase, van vroeg naar ver): exp | proto | build | test | prod
+Per taal optioneel "status_note" (bijv. "zoekt borging"). Zonder "shot" krijgt een project een getekende plaat,
+zonder "url" geen live-knop, zonder "code" geen codeknop.
 Contactgegevens: vul CONTACT in; zolang ze leeg zijn toont de site een gele 'nog invullen'-regel.
 """
 
@@ -20,7 +22,7 @@ PROJECTS = [
     {
         "slug": "raadzoeker",
         "featured": True,
-        "status": "live",
+        "status": "prod",
         "url": "https://raadzoeker.nl",
         "shot": "raadzoeker.jpg", "shot_w": 1440, "shot_h": 810,
         "code": "https://github.com/RoberR1990/raadzoeker",
@@ -29,9 +31,9 @@ PROJECTS = [
             "shot_alt": "Startpagina van Raadzoeker met een citaat uit de laatste raadsvergadering en zoekbalk",
             "tagline": "Wat de Rotterdamse raad zegt, besluit en belooft, op één plek doorzoekbaar.",
             "card": "Zoek in alles wat de Rotterdamse gemeenteraad, de commissies en de wijkraden sinds 2018 zeiden en schreven.",
-            "status_label": "Live",
+            "status_note": "zoekt borging",
             "facts": [
-                ("Status", "Live, onofficieel hulpmiddel"),
+                ("Status", "In productie, op zoek naar borging"),
                 ("Domein", "Lokale democratie, open raadsinformatie"),
                 ("Data", "iBabs, ondertiteling van de raadsvideo's, Gemeenteblad, CBS, PDOK, RDW, Rekenkamer en Ombudsman"),
                 ("Licentie", "EUPL-1.2 (open source)"),
@@ -59,6 +61,7 @@ PROJECTS = [
                 ]),
                 ("Status en hoe verder", [
                     "De site draait en wordt elke nacht bijgewerkt. Het is een onofficieel hulpmiddel van mij, geen product van de gemeente of de griffie.",
+                    "Technisch is het af genoeg om te gebruiken. De vraag is nu borging: wie beheert het, wie betaalt de rekenkracht en wie is aanspreekpunt als er iets misgaat. Zolang dat bij één persoon ligt, is het kwetsbaar.",
                     "Ideeën voor verder: dezelfde aanpak voor andere gemeenten via open raadsinformatie, landelijk debat uit de Tweede Kamer naast het lokale, en regionale besluiten van MRDH en Provinciale Staten.",
                 ]),
             ],
@@ -69,9 +72,9 @@ PROJECTS = [
             "shot_alt": "Raadzoeker home page with a quote from the latest council meeting and a search bar",
             "tagline": "What the Rotterdam city council says, decides and promises, searchable in one place.",
             "card": "Search everything the Rotterdam city council, its committees and the district councils said and wrote since 2018.",
-            "status_label": "Live",
+            "status_note": "seeking a permanent home",
             "facts": [
-                ("Status", "Live, unofficial tool"),
+                ("Status", "In production, seeking a permanent home"),
                 ("Field", "Local democracy, open council information"),
                 ("Data", "iBabs, subtitles of the council videos, the municipal gazette, CBS, PDOK, RDW, the Court of Audit and the Ombudsman"),
                 ("License", "EUPL-1.2 (open source)"),
@@ -99,10 +102,181 @@ PROJECTS = [
                 ]),
                 ("Status and next steps", [
                     "The site is running and updated every night. It is my own unofficial tool, not a product of the municipality or the council clerk.",
+                    "Technically it is finished enough to use. The open question is a permanent home: who maintains it, who pays for the computing and who answers when something breaks. As long as that rests with one person, it is fragile.",
                     "Ideas for next: the same approach for other municipalities through open council information, national debate from the House of Representatives next to the local one, and regional decisions of MRDH and the provincial council.",
                 ]),
             ],
             "stats": [("2018", "covers the period since"), ("3", "bodies: council, committees, district councils"), ("0", "accounts or cookies needed")],
+        },
+    },
+    {
+        "slug": "rechtsloods",
+        "featured": False,
+        "status": "prod",
+        "url": "https://rechtsloods.nl",
+        "shot": "rechtsloods.jpg", "shot_w": 1440, "shot_h": 810,
+        "mark": "§",
+        "nl": {
+            "name": "Rechtsloods",
+            "shot_alt": "Startpagina van Rechtsloods met zoekbalk en de keuze voor een vak",
+            "status_note": "zoekt borging",
+            "tagline": "Wat de rechter zegt over gemeentelijk werk, in gewoon Nederlands en met de zin uit de uitspraak erbij.",
+            "card": "Gepubliceerde uitspraken over parkeren, handhaving, Woo, WOZ en meer, uitgelegd in gewone taal en te volgen per vak.",
+            "facts": [
+                ("Status", "In productie, op zoek naar borging"),
+                ("Domein", "Bestuursrecht in de dagelijkse praktijk van een gemeente"),
+                ("Data", "Gepubliceerde uitspraken op rechtspraak.nl en lokale regelgeving"),
+                ("Omvang", "18 vakgebieden, bijna 35.000 uitspraken ingedeeld"),
+                ("Meten", "Umami op een eigen server, zonder cookies"),
+            ],
+            "sections": [
+                ("Doel", [
+                    "Wie bij een gemeente werkt aan parkeren, handhaving, Woo-verzoeken of bezwaar, wil weten wat de rechter er de laatste tijd over zei. Rechtsloods maakt dat vindbaar in gewone taal: per uitspraak wat de rechter schreef, wat het betekent en waar het vandaan komt.",
+                    "Elke uitleg staat naast de letterlijke zin uit de uitspraak, met het alineanummer en een link naar rechtspraak.nl. De uitspraak zelf is altijd leidend.",
+                ]),
+                ("Waarom", [
+                    "Jurisprudentie is openbaar, maar niet toegankelijk. Een juridisch adviseur leest uitspraken anders dan een handhaver, een beleidsmedewerker of een parkeerbeheerder, terwijl die laatsten wel de gevolgen dragen. Ik wilde de afstand tussen de rechtszaal en de werkvloer kleiner maken, zonder te doen alsof een samenvatting een advies is.",
+                ]),
+                ("Data", [
+                    "De bron zijn de gepubliceerde uitspraken op rechtspraak.nl. Elke uitspraak is ingedeeld op onderwerp en uitkomst. Waar een volledige uitleg staat, is die met AI gemaakt en gelabeld als AI, met citaten die terug te vinden zijn in de tekst.",
+                    "Rechters publiceren maar een klein deel van hun beslissingen, ongeveer 5%. Rechtsloods is dus een snelle ingang, geen volledig beeld. Onderwerpen als sociaal domein en strafzaken komen pas online na akkoord van de domeineigenaar en de privacyfunctionaris.",
+                ]),
+                ("Wat kun je ermee", [
+                    "Zoek in gewone taal, kies je vak en volg een onderwerp via Teams of RSS, zonder account. Bij een uitspraak zie je wat het kan betekenen voor jouw gemeente, als AI-suggestie gemarkeerd. Je kunt ook verordeningen naast die van andere gemeenten leggen.",
+                    "Parkeren, omgevingsrecht, aansprakelijkheid openbare ruimte en subsidies zijn volledig uitgewerkt. De andere vakken groeien mee.",
+                ]),
+                ("Voor andere organisaties", [
+                    "Rechtsloods is een open dienst. Elke gemeente kan het gebruiken zoals het is. De aanpak, uitspraken indelen en uitleggen met de bronzin ernaast, werkt ook voor andere overheden en uitvoeringsorganisaties die willen weten wat de rechter van hun werk vindt.",
+                ]),
+                ("Status en hoe verder", [
+                    "De site draait en wordt elke werkdagnacht bijgewerkt. Het begon bij parkeren en beslaat nu 18 vakgebieden.",
+                    "De volgende stap is borging: beheer, kosten en eigenaarschap zo beleggen dat het blijft werken als het geen experiment meer is.",
+                ]),
+            ],
+            "stats": [],
+        },
+        "en": {
+            "name": "Rechtsloods",
+            "shot_alt": "Rechtsloods home page with a search bar and a choice of field",
+            "status_note": "seeking a permanent home",
+            "tagline": "What the courts say about municipal work, in plain Dutch and with the sentence from the ruling beside it.",
+            "card": "Published rulings on parking, enforcement, freedom of information, property valuation and more, explained in plain language and followable per field.",
+            "facts": [
+                ("Status", "In production, seeking a permanent home"),
+                ("Field", "Administrative law in everyday municipal practice"),
+                ("Data", "Published rulings on rechtspraak.nl and local regulations"),
+                ("Scale", "18 fields, almost 35,000 rulings classified"),
+                ("Analytics", "Umami on its own server, no cookies"),
+            ],
+            "sections": [
+                ("Purpose", [
+                    "People in a municipality who work on parking, enforcement, freedom of information requests or objections want to know what the courts recently said about it. Rechtsloods makes that findable in plain language: per ruling what the judge wrote, what it means and where it comes from.",
+                    "Every explanation sits next to the verbatim sentence from the ruling, with the paragraph number and a link to rechtspraak.nl. The ruling itself always prevails.",
+                ]),
+                ("Why", [
+                    "Case law is public, but not accessible. A legal adviser reads rulings differently from an enforcement officer, a policy adviser or a parking manager, while the latter carry the consequences. I wanted to bring the courtroom and the work floor closer together, without pretending that a summary is legal advice.",
+                ]),
+                ("Data", [
+                    "The source is the published rulings on rechtspraak.nl. Every ruling is classified by topic and outcome. Where a full explanation exists, it was made with AI and labelled as such, with quotes that can be found in the text.",
+                    "Judges publish only a small share of their decisions, about 5%. Rechtsloods is a quick way in, not a complete picture. Topics such as the social domain and criminal cases only go online after approval by the domain owner and the privacy officer.",
+                ]),
+                ("What you can do with it", [
+                    "Search in plain language, pick your field and follow a topic through Teams or RSS, without an account. For a ruling you see what it may mean for your municipality, marked as an AI suggestion. You can also compare bylaws with those of other municipalities.",
+                    "Parking, planning law, liability for public space and subsidies are fully worked out. The other fields are growing.",
+                ]),
+                ("For other organisations", [
+                    "Rechtsloods is an open service. Any municipality can use it as it is. The approach, classifying rulings and explaining them with the source sentence beside them, also works for other public bodies that want to know what the courts think of their work.",
+                ]),
+                ("Status and next steps", [
+                    "The site is running and updated every weekday night. It started with parking and now covers 18 fields.",
+                    "The next step is a permanent home: arranging maintenance, costs and ownership so it keeps working once it is no longer an experiment.",
+                ]),
+            ],
+            "stats": [],
+        },
+    },
+    {
+        "slug": "aanbestedingsatlas",
+        "featured": False,
+        "status": "test",
+        "url": "https://aanbestedingsatlas.nl",
+        "shot": "aanbestedingsatlas.jpg", "shot_w": 1440, "shot_h": 810,
+        "mark": "✓?",
+        "nl": {
+            "name": "Aanbestedingsatlas",
+            "shot_alt": "Startpagina van de Aanbestedingsatlas met zoekbalk en een voorbeeldvergelijking van eisen",
+            "status_note": "met collega’s",
+            "tagline": "Zie wat andere gemeenten eisten, vóór je zelf aanbesteedt.",
+            "card": "Openbare aanbestedingen van gemeenten uitgeplozen per onderwerp: alle eisen, gunningscriteria en vragen van leveranciers, met de bron erbij.",
+            "facts": [
+                ("Status", "Test en validatie met enkele collega’s"),
+                ("Context", "Experiment bekostigd door afdeling Parkeren, Gemeente Rotterdam"),
+                ("Domein", "Inkoop en aanbesteden bij gemeenten"),
+                ("Data", "Open data van TenderNed en de openbare aanbestedingsstukken"),
+                ("Omvang", "37 onderwerpen, bijna 300 aanbestedingen, ruim 116.000 eisen en 22.000 vragen van leveranciers (december 2026)"),
+            ],
+            "sections": [
+                ("Doel", [
+                    "Wie iets gaat aanbesteden, begint vaak bij nul, terwijl andere gemeenten hetzelfde al deden en hun stukken openbaar zijn. Alleen leest niemand duizenden pagina’s. De Aanbestedingsatlas doet dat wel: per onderwerp staan de eisen, gunningscriteria en vragen van leveranciers van meerdere gemeenten naast elkaar, in gewone taal en met de bron erbij.",
+                ]),
+                ("Waarom", [
+                    "Rotterdam heeft veel experts in huis, maar ook hun tijd is kostbaar. Als je kunt zien hoe negen andere gemeenten hetzelfde onderdeel uitvroegen, sta je sterker als opdrachtgever. Voor kleinere gemeenten, met minder inkoopkennis in huis, scheelt dat nog meer.",
+                    "Een voorbeeld uit het onderwerp scanauto: Zaanstad eiste 98% gelezen kentekens bij 50 km per uur, Veenendaal 95% bij een stilstaande auto. Dat soort verschillen zie je pas als je de stukken naast elkaar legt.",
+                ]),
+                ("Data", [
+                    "De atlas bouwt op de open data van TenderNed, met duizenden aanbestedingen per jaar. Per onderwerp zijn 3 tot 26 dossiers uitgezocht. AI labelt elke eis per thema, en elke eis is terug te leiden naar het brondocument.",
+                ]),
+                ("Wat kun je ermee", [
+                    "Per onderwerp is er een managementsamenvatting van vier pagina’s, een vergelijking met per rij een thema en per kolom een gemeente, een doorzoekbare lijst van alle eisen en vragen vanuit jouw vak, en een werkmap om eisen te kiezen voor je eigen bestek.",
+                    "De kansenkalender schat wanneer contracten van gemeenten aflopen, zodat je gemeenten vindt die tegelijk met jou aanbesteden. Mis je een onderwerp, dan kun je het aanvragen.",
+                ]),
+                ("Voor andere organisaties", [
+                    "Wat voor de scanauto werkte, is een blauwdruk. De onderwerpen lopen nu van handhaving en verkeerslichten tot leerlingenvervoer, afvalinzameling en de raadzaal. Elke gemeente, en elke inkoper bij een andere overheid, kan er direct mee aan de slag.",
+                ]),
+                ("Status en hoe verder", [
+                    "De atlas zit in de test- en validatiefase. Enkele collega’s gebruiken hem bij echte aanbestedingen en vertellen wat klopt, wat ontbreekt en wat ze niet nodig hebben.",
+                    "Het is uitdrukkelijk een experiment: we verkennen of dit echt een behoefte dekt. Als het antwoord nee is, is dat ook een uitkomst.",
+                ]),
+            ],
+            "stats": [],
+        },
+        "en": {
+            "name": "Aanbestedingsatlas",
+            "shot_alt": "Aanbestedingsatlas home page with a search bar and an example comparison of requirements",
+            "status_note": "with colleagues",
+            "tagline": "See what other municipalities required, before you go to tender yourself.",
+            "card": "Public tenders of Dutch municipalities analysed per topic: all requirements, award criteria and supplier questions, with the source alongside.",
+            "facts": [
+                ("Status", "Testing and validation with a few colleagues"),
+                ("Context", "Experiment funded by the Parking department, city of Rotterdam"),
+                ("Field", "Municipal procurement and tendering"),
+                ("Data", "TenderNed open data and the public tender documents"),
+                ("Scale", "37 topics, almost 300 tenders, over 116,000 requirements and 22,000 supplier questions (December 2026)"),
+            ],
+            "sections": [
+                ("Purpose", [
+                    "Whoever prepares a tender often starts from scratch, while other municipalities already did the same and their documents are public. Nobody reads thousands of pages, though. The Aanbestedingsatlas does: per topic it puts the requirements, award criteria and supplier questions of several municipalities side by side, in plain language and with the source.",
+                ]),
+                ("Why", [
+                    "Rotterdam has many experts in house, but their time is valuable too. If you can see how nine other municipalities specified the same item, you are a stronger client. For smaller municipalities, with less procurement expertise, the gain is even bigger.",
+                    "An example from the scan car topic: Zaanstad required 98% of number plates read at 50 km per hour, Veenendaal 95% with the car standing still. You only see differences like that when you put the documents side by side.",
+                ]),
+                ("Data", [
+                    "The atlas builds on TenderNed open data, with thousands of tenders a year. Per topic 3 to 26 files were analysed. AI labels every requirement by theme, and every requirement can be traced back to the source document.",
+                ]),
+                ("What you can do with it", [
+                    "Every topic has a four-page management summary, a comparison with a theme per row and a municipality per column, a searchable list of all requirements and questions from your own discipline, and a workbook for picking requirements for your own tender.",
+                    "The opportunity calendar estimates when municipal contracts expire, so you can find municipalities tendering at the same time as you. Missing a topic? You can request it.",
+                ]),
+                ("For other organisations", [
+                    "What worked for the scan car is a blueprint. The topics now range from enforcement and traffic lights to school transport, waste collection and the council chamber. Any municipality, and any buyer at another public body, can use it straight away.",
+                ]),
+                ("Status and next steps", [
+                    "The atlas is in its testing and validation phase. A few colleagues use it on real tenders and tell us what is right, what is missing and what they do not need.",
+                    "It is explicitly an experiment: we are exploring whether it meets a real need. If the answer is no, that is an outcome too.",
+                ]),
+            ],
+            "stats": [],
         },
     },
     {
@@ -117,9 +291,9 @@ PROJECTS = [
             "shot_alt": "3D-model van een fictieve parkeergarage met lagen, auto’s en meldingen",
             "tagline": "Zie wat verstopt zit: versnipperde informatie over een parkeergarage op één visuele plek, in 3D.",
             "card": "Een 3D-model van een fictieve parkeergarage waar droge, verspreide informatie samenkomt en bespreekbaar wordt.",
-            "status_label": "Experiment",
+            "status_note": "geen vervolg",
             "facts": [
-                ("Status", "Experiment met fictieve en open data"),
+                ("Status", "Experiment, afgerond zonder vervolg"),
                 ("Domein", "Assetbeheer, datagedreven werken"),
                 ("Data", "Fictieve data en open data. De garage ‘Toppert’ en alle cijfers zijn verzonnen"),
                 ("Gebouwd met", "Three.js, één statische pagina"),
@@ -141,8 +315,8 @@ PROJECTS = [
                     "Elke organisatie met verspreide informatie over een fysieke plek, zoals een gebouw, een kade of een wijk, kan hetzelfde idee gebruiken. De roadmap beschrijft hoe je van een experiment naar een gewogen besluit komt.",
                 ]),
                 ("Status en hoe verder", [
-                    "Dit is een experiment, geen product. De roadmap beschrijft een trechter in plaats van een rechte lijn: eerst een demo, dan use cases ophalen en scoren, per use case een databron-check en een korte privacy- en beveiligingsscreening, en pas daarna een architectuurtoets, een businesscase en een go/no-go.",
-                    "De volgende stap is het ophalen van echte use cases bij collega’s en het toetsen of de data ervoor bestaat.",
+                    "Dit was een uitprobeersel en het krijgt geen vervolg. Dat is ook een uitkomst: de demo deed wat hij moest doen, namelijk laten zien hoe een gedeeld beeld het gesprek tussen rollen op gang brengt.",
+                    "Wat blijft is de werkwijze. De roadmap beschrijft een trechter in plaats van een rechte lijn: eerst een demo, dan use cases ophalen en scoren, per use case een databron-check en een korte privacy- en beveiligingsscreening, en pas daarna een architectuurtoets, een businesscase en een go/no-go. Die trechter gebruik ik nu ook voor andere ideeën.",
                 ]),
             ],
             "stats": [],
@@ -152,9 +326,9 @@ PROJECTS = [
             "shot_alt": "3D model of a fictional parking garage with levels, cars and alerts",
             "tagline": "See what is hidden: scattered information about a parking garage in one visual place, in 3D.",
             "card": "A 3D model of a fictional parking garage where dry, scattered information comes together and becomes something to talk about.",
-            "status_label": "Experiment",
+            "status_note": "no follow-up",
             "facts": [
-                ("Status", "Experiment with fictional and open data"),
+                ("Status", "Experiment, closed without follow-up"),
                 ("Field", "Asset management, data-driven work"),
                 ("Data", "Fictional and open data. The garage ‘Toppert’ and all figures are made up"),
                 ("Built with", "Three.js, a single static page"),
@@ -176,8 +350,8 @@ PROJECTS = [
                     "Any organisation with scattered information about a physical place, such as a building, a quay or a district, can use the same idea. The roadmap describes how to get from an experiment to a considered decision.",
                 ]),
                 ("Status and next steps", [
-                    "This is an experiment, not a product. The roadmap describes a funnel rather than a straight line: first a demo, then collecting and scoring use cases, a data source check and a short privacy and security screening per use case, and only then an architecture review, a business case and a go/no-go.",
-                    "The next step is collecting real use cases from colleagues and testing whether the data for them exists.",
+                    "This was a try-out and it will not get a follow-up. That is an outcome too: the demo did what it had to do, which was to show how a shared picture gets the conversation between roles going.",
+                    "What remains is the way of working. The roadmap describes a funnel rather than a straight line: first a demo, then collecting and scoring use cases, a data source check and a short privacy and security screening per use case, and only then an architecture review, a business case and a go/no-go. I now use that funnel for other ideas as well.",
                 ]),
             ],
             "stats": [],
@@ -195,7 +369,6 @@ PROJECTS = [
             "shot_alt": "Kaart van Rotterdam met voorbeeldborden als gekleurde punten",
             "tagline": "Alle verkeersborden in kaart: foto maken, AI laat het bord lezen, jij controleert.",
             "card": "Een prototype om verkeersborden vast te leggen vanaf een foto of tijdens een wandeling, met kaart, dashboard en export.",
-            "status_label": "Prototype",
             "facts": [
                 ("Status", "Prototype, alleen met testfoto’s"),
                 ("Domein", "Beheer openbare ruimte, verkeersborden"),
@@ -231,7 +404,6 @@ PROJECTS = [
             "shot_alt": "Map of Rotterdam with example signs as coloured points",
             "tagline": "Map every traffic sign: take a photo, AI reads the sign, you check it.",
             "card": "A prototype for capturing traffic signs from a photo or during a walk, with map, dashboard and export.",
-            "status_label": "Prototype",
             "facts": [
                 ("Status", "Prototype, test photos only"),
                 ("Field", "Public space management, traffic signs"),
@@ -357,9 +529,14 @@ UI = {
         "thoughts_teaser": "Korte stukken over hoe AI werk en samenleving verandert, vanuit wat ik zelf bouw en meemaak.",
         "thoughts_link": "Lees verder",
         "projects_h": "Projecten",
-        "projects_intro": "Elk project heeft dezelfde opbouw: doel, waarom, data, wat je ermee kunt, wat het voor andere organisaties kan betekenen en wat de status is.",
+        "projects_intro": "Van uitprobeersel tot dienst in productie. Elk project heeft dezelfde opbouw: doel, waarom, data, wat je ermee kunt, wat het voor andere organisaties kan betekenen en waar het staat.",
         "status": "Status",
-        "live": "Live", "proto": "Prototype", "exp": "Experiment",
+        "exp": "Experiment", "proto": "Prototype", "build": "In opbouw", "test": "Test en validatie", "prod": "In productie",
+        "phase_h": "Waar staat elk project?",
+        "phases": [("exp", "Experiment", "Uitproberen of een idee iets oplevert. Mag stoppen."),
+                   ("build", "Opbouw", "Het idee houdt stand, er wordt aan gebouwd."),
+                   ("test", "Test", "Collega’s gebruiken het en valideren het."),
+                   ("prod", "Productie", "Het draait en wordt gebruikt. Daarna: borging.")],
         "open_site": "Open het project",
         "open_code": "Bekijk de code",
         "back": "Alle projecten",
@@ -424,9 +601,14 @@ UI = {
         "thoughts_teaser": "Short pieces on how AI changes work and society, based on what I build and experience myself.",
         "thoughts_link": "Read more",
         "projects_h": "Projects",
-        "projects_intro": "Every project has the same structure: purpose, why, data, what you can do with it, what it can mean for other organisations and its status.",
+        "projects_intro": "From try-out to service in production. Every project has the same structure: purpose, why, data, what you can do with it, what it can mean for other organisations and where it stands.",
         "status": "Status",
-        "live": "Live", "proto": "Prototype", "exp": "Experiment",
+        "exp": "Experiment", "proto": "Prototype", "build": "In development", "test": "Testing", "prod": "In production",
+        "phase_h": "Where is each project?",
+        "phases": [("exp", "Experiment", "Trying whether an idea delivers anything. Allowed to stop."),
+                   ("build", "Build", "The idea holds up and is being built."),
+                   ("test", "Test", "Colleagues use it and validate it."),
+                   ("prod", "Production", "It runs and is used. Next: a permanent home.")],
         "open_site": "Open the project",
         "open_code": "View the code",
         "back": "All projects",

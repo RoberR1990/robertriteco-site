@@ -35,6 +35,12 @@ def venn(t):
 
 
 def shot(lang, p, cls="shot"):
+    if not p.get("shot"):
+        host = p["url"].split("//")[-1].strip("/") if p.get("url") else ""
+        return (f'<div class="{cls} plate" role="img" aria-label="{e(p[lang]["name"])}">'
+                f'<span class="plate-mark">{e(p.get("mark", ""))}</span>'
+                f'<span class="plate-name">{e(p[lang]["name"])}</span>'
+                f'<span class="plate-host mono">{e(host)}</span></div>')
     return (f'<img class="{cls}" src="/img/{p["shot"]}" alt="{e(p[lang]["shot_alt"])}" '
             f'width="{p["shot_w"]}" height="{p["shot_h"]}" loading="lazy" decoding="async">')
 
@@ -96,8 +102,23 @@ def page(lang, path, alt_path, title, desc, body, current=""):
 """
 
 
+PHASE = {"exp": 0, "proto": 1, "build": 1, "test": 2, "prod": 3}
+
+
+def status_text(lang, p):
+    note = p[lang].get("status_note")
+    return UI[lang][p["status"]] + (f" · {note}" if note else "")
+
+
+def meter(p):
+    n = PHASE[p["status"]]
+    return '<span class="meter" aria-hidden="true">' + "".join(
+        f'<i class="{"on" if i <= n else ""}"></i>' for i in range(4)) + "</span>"
+
+
 def status_tag(lang, p):
-    return f'<span class="status {p["status"]} mono">{e(UI[lang][p["status"]])}</span>'
+    return (f'<span class="statusrow"><span class="status {p["status"]} mono">{e(status_text(lang, p))}</span>'
+            f'{meter(p)}</span>')
 
 
 def card(lang, p):
@@ -142,7 +163,7 @@ def home(lang):
 <section class="feature" aria-labelledby="f-h">
 <div class="feature-top">
 <div>
-<span class="tag mono">{e(t["featured"])} · {e(UI[lang][feat["status"]])}</span>
+<span class="tag mono">{e(t["featured"])} · {e(status_text(lang, feat))}</span>
 <h2 id="f-h">{e(fc["name"])}</h2>
 <p style="font-size:1.15rem;margin-top:14px">{e(fc["tagline"])}</p>
 <div class="btnrow" style="margin-top:22px"><a class="btn" href="{proj_path(lang, feat["slug"])}">{e(t["view_project"])}</a><a class="btn" href="{feat["url"]}">{e(t["open_live"])} ↗</a></div>
@@ -174,10 +195,23 @@ def home(lang):
 """
 
 
+def phase_board(lang):
+    t = UI[lang]
+    cols = []
+    for i, (key, name, desc) in enumerate(t["phases"]):
+        items = "".join(f'<li><a href="{proj_path(lang, p["slug"])}">{e(p[lang]["name"])}</a></li>'
+                        for p in PROJECTS if PHASE[p["status"]] == i)
+        cols.append(f'<li class="phase"><span class="mono muted">0{i + 1}</span><h3>{e(name)}</h3>'
+                    f'<p>{e(desc)}</p><ul>{items}</ul></li>')
+    return (f'<section aria-labelledby="ph-h"><h2 id="ph-h" class="sr">{e(t["phase_h"])}</h2>'
+            f'<ol class="phases">{"".join(cols)}</ol></section>')
+
+
 def projects_index(lang):
     t = UI[lang]
     return f"""
 <section class="phead"><h1>{e(t["projects_h"])}</h1><p class="tagline">{e(t["projects_intro"])}</p></section>
+{phase_board(lang)}
 <div class="cards">{"".join(card(lang, p) for p in PROJECTS)}</div>
 """
 
@@ -189,6 +223,11 @@ def project_page(lang, p):
         for h, paras in c["sections"]
     )
     facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in c["facts"])
+    btns = ""
+    if p.get("url"):
+        btns += f'<a class="btn fill" href="{p["url"]}">{e(t["open_site"])} ↗</a>'
+    if p.get("code"):
+        btns += f'<a class="btn" href="{p["code"]}">{e(t["open_code"])} ↗</a>'
     return f"""
 <section class="phead">
 <p class="crumbs"><a href="{t["paths"]["projects"]}">← {e(t["back"])}</a></p>
@@ -202,8 +241,7 @@ def project_page(lang, p):
 <aside class="facts" aria-label="{e(t["facts_h"])}">
 <h3 style="margin-bottom:14px">{e(t["facts_h"])}</h3>
 <dl>{facts}</dl>
-<a class="btn fill" href="{p["url"]}">{e(t["open_site"])} ↗</a>
-<a class="btn" href="{p["code"]}">{e(t["open_code"])} ↗</a>
+{btns}
 </aside>
 </div>
 """
