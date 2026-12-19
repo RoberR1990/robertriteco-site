@@ -114,16 +114,16 @@ PROJECTS = [
         "featured": False,
         "status": "prod",
         "url": "https://rechtsloods.nl",
+        "shot": "rechtsloods.jpg", "shot_w": 1440, "shot_h": 810,
         "mark": "§",
         "nl": {
             "name": "Rechtsloods",
-            "shot_alt": "",
+            "shot_alt": "Startpagina van Rechtsloods met zoekbalk en de keuze voor een vak",
             "status_note": "zoekt borging",
             "tagline": "Wat de rechter zegt over gemeentelijk werk, in gewoon Nederlands en met de zin uit de uitspraak erbij.",
             "card": "Gepubliceerde uitspraken over parkeren, handhaving, Woo, WOZ en meer, uitgelegd in gewone taal en te volgen per vak.",
             "facts": [
                 ("Status", "In productie, op zoek naar borging"),
-                ("Context", "Gebouwd in team Makers, afdeling Parkeren, Gemeente Rotterdam"),
                 ("Domein", "Bestuursrecht in de dagelijkse praktijk van een gemeente"),
                 ("Data", "Gepubliceerde uitspraken op rechtspraak.nl en lokale regelgeving"),
                 ("Omvang", "18 vakgebieden, bijna 35.000 uitspraken ingedeeld"),
@@ -149,7 +149,7 @@ PROJECTS = [
                     "Rechtsloods is een open dienst. Elke gemeente kan het gebruiken zoals het is. De aanpak, uitspraken indelen en uitleggen met de bronzin ernaast, werkt ook voor andere overheden en uitvoeringsorganisaties die willen weten wat de rechter van hun werk vindt.",
                 ]),
                 ("Status en hoe verder", [
-                    "De site draait en wordt elke werkdagnacht bijgewerkt. Begonnen bij Parkeren, inmiddels een open dienst van Gemeente Rotterdam, cluster Stadsbeheer.",
+                    "De site draait en wordt elke werkdagnacht bijgewerkt. Het begon bij parkeren en beslaat nu 18 vakgebieden.",
                     "De volgende stap is borging: beheer, kosten en eigenaarschap zo beleggen dat het blijft werken als het geen experiment meer is.",
                 ]),
             ],
@@ -157,13 +157,12 @@ PROJECTS = [
         },
         "en": {
             "name": "Rechtsloods",
-            "shot_alt": "",
+            "shot_alt": "Rechtsloods home page with a search bar and a choice of field",
             "status_note": "seeking a permanent home",
             "tagline": "What the courts say about municipal work, in plain Dutch and with the sentence from the ruling beside it.",
             "card": "Published rulings on parking, enforcement, freedom of information, property valuation and more, explained in plain language and followable per field.",
             "facts": [
                 ("Status", "In production, seeking a permanent home"),
-                ("Context", "Built in team Makers, Parking department, city of Rotterdam"),
                 ("Field", "Administrative law in everyday municipal practice"),
                 ("Data", "Published rulings on rechtspraak.nl and local regulations"),
                 ("Scale", "18 fields, almost 35,000 rulings classified"),
@@ -189,7 +188,7 @@ PROJECTS = [
                     "Rechtsloods is an open service. Any municipality can use it as it is. The approach, classifying rulings and explaining them with the source sentence beside them, also works for other public bodies that want to know what the courts think of their work.",
                 ]),
                 ("Status and next steps", [
-                    "The site is running and updated every weekday night. It started at Parking and is now an open service of the city of Rotterdam, City Management cluster.",
+                    "The site is running and updated every weekday night. It started with parking and now covers 18 fields.",
                     "The next step is a permanent home: arranging maintenance, costs and ownership so it keeps working once it is no longer an experiment.",
                 ]),
             ],
@@ -201,10 +200,11 @@ PROJECTS = [
         "featured": False,
         "status": "test",
         "url": "https://aanbestedingsatlas.nl",
+        "shot": "aanbestedingsatlas.jpg", "shot_w": 1440, "shot_h": 810,
         "mark": "✓?",
         "nl": {
             "name": "Aanbestedingsatlas",
-            "shot_alt": "",
+            "shot_alt": "Startpagina van de Aanbestedingsatlas met zoekbalk en een voorbeeldvergelijking van eisen",
             "status_note": "met collega’s",
             "tagline": "Zie wat andere gemeenten eisten, vóór je zelf aanbesteedt.",
             "card": "Openbare aanbestedingen van gemeenten uitgeplozen per onderwerp: alle eisen, gunningscriteria en vragen van leveranciers, met de bron erbij.",
@@ -242,7 +242,7 @@ PROJECTS = [
         },
         "en": {
             "name": "Aanbestedingsatlas",
-            "shot_alt": "",
+            "shot_alt": "Aanbestedingsatlas home page with a search bar and an example comparison of requirements",
             "status_note": "with colleagues",
             "tagline": "See what other municipalities required, before you go to tender yourself.",
             "card": "Public tenders of Dutch municipalities analysed per topic: all requirements, award criteria and supplier questions, with the source alongside.",

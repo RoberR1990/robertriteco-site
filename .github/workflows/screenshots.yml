@@ -1,0 +1,26 @@
+# Ververst de schermafbeeldingen in static/img vanaf de live sites en commit ze op dezelfde branch.
+# Handmatig starten via Actions > Schermafbeeldingen > Run workflow (kies de branch).
+name: Schermafbeeldingen
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/screenshots.yml", "tools/screenshots.py"]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/screenshots.py
+      - run: python build.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add static/img public
+          git diff --cached --quiet || git commit -m "Schermafbeeldingen ververst" && git push
