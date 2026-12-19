@@ -213,7 +213,7 @@ PROJECTS = [
                 ("Context", "Experiment bekostigd door afdeling Parkeren, Gemeente Rotterdam"),
                 ("Domein", "Inkoop en aanbesteden bij gemeenten"),
                 ("Data", "Open data van TenderNed en de openbare aanbestedingsstukken"),
-                ("Omvang", "36 onderwerpen, 281 aanbestedingen, 112.657 eisen, 22.662 vragen van leveranciers"),
+                ("Omvang", "37 onderwerpen, bijna 300 aanbestedingen, ruim 116.000 eisen en 22.000 vragen van leveranciers (december 2026)"),
             ],
             "sections": [
                 ("Doel", [
@@ -251,7 +251,7 @@ PROJECTS = [
                 ("Context", "Experiment funded by the Parking department, city of Rotterdam"),
                 ("Field", "Municipal procurement and tendering"),
                 ("Data", "TenderNed open data and the public tender documents"),
-                ("Scale", "36 topics, 281 tenders, 112,657 requirements, 22,662 supplier questions"),
+                ("Scale", "37 topics, almost 300 tenders, over 116,000 requirements and 22,000 supplier questions (December 2026)"),
             ],
             "sections": [
                 ("Purpose", [
